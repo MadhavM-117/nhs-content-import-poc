@@ -127,3 +127,4 @@ WAGTAILADMIN_BASE_URL = "http://localhost:8000"
 
 # Content import settings
 WAGTAILCONTENTIMPORT_DEFAULT_MAPPER = "nhs.home.mappers.NHSContentMapper"
+WAGTAILCONTENTIMPORT_DOCX_PARSER = "nhs.home.parsers.NHSDocxParser"

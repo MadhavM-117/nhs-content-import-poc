@@ -6,11 +6,13 @@ from wagtailnhsukfrontend.blocks import (
     BasePromoBlock,
     CardBasicBlock,
     CardGroupBlock,
+    CareCardBlock,
     DetailsBlock,
     DoBlock,
     DontBlock,
     ExpanderBlock,
     ExpanderGroupBlock,
+    ImageBlock as NHSFrontendImageBlock,
     InsetTextBlock,
     SummaryListBlock,
     WarningCalloutBlock,
@@ -60,6 +62,8 @@ class NHSStreamBlock(blocks.StreamBlock):
     card_group = CardGroupBlock()
     do = DoBlock()
     dont = DontBlock()
+    care_card = CareCardBlock()
+    nhs_image = NHSFrontendImageBlock()
     promo = BasePromoBlock()
     summary_list = SummaryListBlock()
 

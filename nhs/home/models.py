@@ -37,3 +37,10 @@ class ContentPage(ContentImportMixin, Page):
 
     class Meta:
         verbose_name = "Content Page"
+
+    def update_from_import(self, parsed_doc, user):
+        """Override to also set search_description from parsed document."""
+        super().update_from_import(parsed_doc, user)
+        # Set search description for Promote tab
+        if parsed_doc.get("search_description"):
+            self.search_description = parsed_doc["search_description"]
