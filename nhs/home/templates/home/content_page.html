@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+        <!-- Breadcrumb -->
+        <nav class="nhsuk-breadcrumb" aria-label="Breadcrumb">
+            <div class="nhsuk-width-container">
+                <ol class="nhsuk-breadcrumb__list">
+                    {% for ancestor in page.get_ancestors %}
+                    {% if ancestor.depth > 1 %}
+                    <li class="nhsuk-breadcrumb__item">
+                        <a class="nhsuk-breadcrumb__link" href="{% pageurl ancestor %}">{{ ancestor.title }}</a>
+                    </li>
+                    {% endif %}
+                    {% endfor %}
+                </ol>
+            </div>
+        </nav>
+
+        <h1 class="nhsuk-heading-xl">{{ page.title }}</h1>
+
+        <!-- StreamField content -->
+        {% for block in page.body %}
+            {% include_block block %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

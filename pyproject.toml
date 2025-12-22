@@ -1,0 +1,25 @@
+[tool.poetry]
+name = "nhs"
+version = "0.1.0"
+description = "NHS Wagtail POC - Word document import with NHS frontend blocks"
+authors = ["Torchbox"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.11"
+Django = "^4.2"
+wagtail = "^6.3"
+wagtail-nhsuk-frontend = "*"
+wagtail-content-import = "*"
+psycopg2-binary = "*"
+python-docx = "*"
+gunicorn = "*"
+dj-database-url = "*"
+
+[tool.poetry.group.dev.dependencies]
+fabric = "*"
+invoke = "*"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

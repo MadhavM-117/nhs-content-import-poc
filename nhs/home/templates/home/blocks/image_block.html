@@ -1,0 +1,7 @@
+{% load wagtailimages_tags %}
+{% if value %}
+<figure class="nhsuk-image">
+    {% image value width-800 as img %}
+    <img class="nhsuk-image__img" src="{{ img.url }}" alt="{{ value.title }}">
+</figure>
+{% endif %}
