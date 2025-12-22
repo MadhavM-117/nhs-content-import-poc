@@ -3,7 +3,8 @@ from wagtail.images.blocks import ImageChooserBlock
 
 from wagtailnhsukfrontend.blocks import (
     ActionLinkBlock,
-    CardBlock,
+    BasePromoBlock,
+    CardBasicBlock,
     CardGroupBlock,
     DetailsBlock,
     DoBlock,
@@ -11,9 +12,6 @@ from wagtailnhsukfrontend.blocks import (
     ExpanderBlock,
     ExpanderGroupBlock,
     InsetTextBlock,
-    PanelBlock,
-    PromoBlock,
-    PromoGroupBlock,
     SummaryListBlock,
     WarningCalloutBlock,
 )
@@ -58,13 +56,11 @@ class NHSStreamBlock(blocks.StreamBlock):
     details = DetailsBlock()
     expander = ExpanderBlock()
     expander_group = ExpanderGroupBlock()
-    card = CardBlock()
+    card = CardBasicBlock()
     card_group = CardGroupBlock()
     do = DoBlock()
     dont = DontBlock()
-    panel = PanelBlock()
-    promo = PromoBlock()
-    promo_group = PromoGroupBlock()
+    promo = BasePromoBlock()
     summary_list = SummaryListBlock()
 
     class Meta:

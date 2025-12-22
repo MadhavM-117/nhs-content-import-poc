@@ -13,7 +13,6 @@ class HomePage(Page):
     """
 
     max_count = 1
-    subpage_types = ["home.ContentPage"]
 
     class Meta:
         verbose_name = "Home Page"
@@ -35,9 +34,6 @@ class ContentPage(ContentImportMixin, Page):
     content_panels = Page.content_panels + [
         FieldPanel("body"),
     ]
-
-    parent_page_types = ["home.HomePage", "home.ContentPage"]
-    subpage_types = ["home.ContentPage"]
 
     class Meta:
         verbose_name = "Content Page"
