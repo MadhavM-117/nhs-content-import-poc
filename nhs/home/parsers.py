@@ -50,6 +50,7 @@ class NHSDocxParser(DocumentParser):
         "CONTENT": "Content",
         # Page metadata markers
         "SEARCH_DESCRIPTION": "Search description (Promote tab)",
+        "LEAD_PARAGRAPH": "Lead paragraph",
         # Block type markers
         "DO_DONT_LIST": "[Do don't list]",
         "INSET_TEXT": "[Inset text]",
@@ -70,6 +71,7 @@ class NHSDocxParser(DocumentParser):
         "Heading",
         "Content",
         "Search description (Promote tab)",
+        "Lead paragraph",
         "[Do don't list]",
         "[Inset text]",
         "[Non-urgent care card]",
@@ -168,6 +170,10 @@ class NHSDocxParser(DocumentParser):
         # Search description marker - extract for page metadata
         if text == self.MARKERS["SEARCH_DESCRIPTION"]:
             return self._parse_search_description()
+
+        # Lead paragraph marker - parse content as rich text
+        if text == self.MARKERS["LEAD_PARAGRAPH"]:
+            return self._parse_lead_paragraph()
 
         # Caption marker on its own - skip (handled by _parse_image)
         if text == self.MARKERS["CAPTION"]:
@@ -655,3 +661,30 @@ class NHSDocxParser(DocumentParser):
             if desc_text and desc_text != self.MARKERS["NO_VALUE"]:
                 self.search_description = desc_text
         return None  # Don't create a block
+
+    def _parse_lead_paragraph(self):
+        """
+        Parse lead paragraph content as rich text.
+
+        Format:
+        Lead paragraph
+        <content to be rendered as rich text>
+        """
+        content_parts = []
+
+        while True:
+            peeked = self._peek_next()
+            if not peeked or self._is_section_marker(peeked):
+                break
+            if peeked == self.MARKERS["NO_VALUE"]:
+                self._get_next()
+                continue
+
+            para = self._get_next()
+            html = self._paragraph_to_html_with_lists(para)
+            if html:
+                content_parts.append(html)
+
+        if content_parts:
+            return {"type": "html", "value": "".join(content_parts)}
+        return None
