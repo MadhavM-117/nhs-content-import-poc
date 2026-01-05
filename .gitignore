@@ -36,3 +36,6 @@ poetry.toml
 # OS
 .DS_Store
 Thumbs.db
+
+# Sample data
+sample-data/
